@@ -3,10 +3,10 @@
 // market stall panel and the summary screens. Pure drawing: no game rules.
 
 import {
-  VIEW, GARDEN, PLOT, GRID, SIDEBAR, TOPBAR, SEASONS,
+  VIEW, GARDEN, PLOT, GRID, SIDEBAR, TOPBAR, SEASONS, TOOLS,
   CROPS, cropById, seasonForDay, dayInSeason, daysLeftInSeason, rankForCoins,
 } from './config.js';
-import { stageOf, stageName } from './crops.js';
+import { stageOf, stageName, daysLeftToMature } from './crops.js';
 import { basketValue, basketCount, seedCount } from './market.js';
 
 export const BUTTONS = {
@@ -271,11 +271,17 @@ function drawPlot(ctx, state, plot, col, row, t) {
     const crop = cropById(plot.crop);
     const stage = stageOf(plot.progress);
     drawCrop(ctx, crop, stage, cx, cy, 1);
-    if (stage === 3) {
-      text(ctx, 'READY', cx, r.y + 14, 10, '#fff8d6', 'center', 'bold');
-    } else {
-      text(ctx, stageName(plot.progress), cx, r.y + 14, 10, 'rgba(255,255,255,0.85)', 'center');
-    }
+    // A dark pill behind the stage label keeps it readable over tall crops
+    // (a sunflower head reaches up to the label line).
+    const label = stage === 3
+      ? 'READY'
+      : `${stageName(plot.progress)} · ${daysLeftToMature(plot)}d`;
+    ctx.font = `${stage === 3 ? 'bold' : 'normal'} 10px "Trebuchet MS", Verdana, sans-serif`;
+    const lw = ctx.measureText(label).width + 12;
+    ctx.fillStyle = 'rgba(60,35,15,0.55)';
+    rr(ctx, cx - lw / 2, r.y + 6, lw, 16, 8);
+    ctx.fill();
+    text(ctx, label, cx, r.y + 14, 10, stage === 3 ? '#fff8d6' : 'rgba(255,255,255,0.9)', 'center', stage === 3 ? 'bold' : 'normal');
     if (plot.fertilized) {
       text(ctx, '✦', r.x + r.w - 12, r.y + 14, 12, '#ffd94d', 'center');
     }
@@ -533,12 +539,7 @@ function drawTools(ctx, state) {
   ctx.lineWidth = 1.5;
   ctx.stroke();
   text(ctx, 'Tools — 1 seeds · 2 can · 3 hands · Q/E pick seed', x + 14, y + 18, 12, '#3a2a1e', 'left', 'bold');
-  const tools = [
-    { id: 'seeds', key: '1', name: 'Seeds', icon: '🌱' },
-    { id: 'can', key: '2', name: 'Watering Can', icon: '🚿' },
-    { id: 'hands', key: '3', name: 'Harvest Hands', icon: '✋' },
-  ];
-  tools.forEach((tool, i) => {
+  TOOLS.forEach((tool, i) => {
     const bx = x + 14 + i * 108;
     const by = y + 32;
     const selected = state.player.tool === tool.id;

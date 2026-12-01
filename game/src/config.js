@@ -90,6 +90,13 @@ export const START = {
 
 export const PEST = { eatDays: 2, baseChance: 0.16 };
 
+// The three tools on keys 1/2/3: seeds plant, the can waters, hands harvest.
+export const TOOLS = [
+  { id: 'seeds', key: '1', name: 'Seeds', icon: '🌱' },
+  { id: 'can', key: '2', name: 'Watering Can', icon: '🚿' },
+  { id: 'hands', key: '3', name: 'Harvest Hands', icon: '✋' },
+];
+
 export const RANKS = [
   { min: 0, name: 'Sprout' },
   { min: 150, name: 'Seedling' },

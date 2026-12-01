@@ -40,6 +40,15 @@ http://localhost:8080.
   brings a summary. `H` shows help, `U` toggles sound.
 - Goal: earn as many coins as you can before the 28th day ends.
 
+## Development
+
+- `node smoke.mjs` plays the real game headless (plant, water, sleep, harvest,
+  buy, sell) and fails on any page error.
+- `node capture.mjs` renders the four staged scenes from `shots.json` into
+  `screenshots/` as 960x600 JPEGs (ffmpeg `-q:v 3`, each under 256 KiB).
+- `mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts` builds the dossier;
+  run it twice and the dossier bytes must be identical.
+
 ## How it is put together
 
 Plain ES modules under `game/src/`, one clear job each: `config` (numbers and

@@ -55,6 +55,17 @@ export function growOneDay(plot, weather) {
   return gained;
 }
 
+/**
+ * Whole watered days left before `plot`'s crop ripens (0 when it is ripe).
+ * Nominal: it assumes the bed stays watered, so a dry bed takes longer.
+ */
+export function daysLeftToMature(plot) {
+  if (!plot.crop || plot.progress >= 1) return 0;
+  const crop = cropById(plot.crop);
+  if (!crop) return 0;
+  return Math.max(1, Math.ceil((1 - plot.progress) * crop.growDays));
+}
+
 /** Coins one harvested crop of `cropId` sells for. */
 export function sellPriceOf(cropId) {
   const crop = cropById(cropId);

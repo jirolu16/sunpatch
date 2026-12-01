@@ -71,11 +71,13 @@ export function basketCount(state) {
   return Object.values(state.basket).reduce((a, b) => a + b, 0);
 }
 
-/** Market rows for the stall panel: seeds in season now, then upgrades. */
+/** Market rows for the stall panel: seeds in season now first, then upgrades. */
 export function marketRows(state) {
   const season = seasonForDay(state.day).id;
   const rows = [];
-  for (const crop of CROPS) {
+  const inSeason = CROPS.filter((c) => c.seasons.includes(season));
+  const outOfSeason = CROPS.filter((c) => !c.seasons.includes(season));
+  for (const crop of [...inSeason, ...outOfSeason]) {
     rows.push({
       kind: 'seed', id: crop.id, name: crop.name,
       cost: crop.seedCost, inSeason: crop.seasons.includes(season),

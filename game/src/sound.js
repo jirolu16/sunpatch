@@ -106,6 +106,13 @@ export function playDeny() {
   tone(160, 0.14, 'square', 0.07);
 }
 
+/** A soft descending lullaby when the gardener goes to sleep. */
+export function playSleep() {
+  tone(659, 0.22, 'sine', 0.1);
+  tone(523, 0.22, 'sine', 0.1, 0.18);
+  tone(392, 0.34, 'sine', 0.1, 0.36);
+}
+
 /** Morning chime when a new day begins. */
 export function playMorning() {
   tone(392, 0.18, 'sine', 0.12);

@@ -27,15 +27,3 @@ export function randPick(rng, items) {
 export function randChance(rng, p) {
   return rng() < p;
 }
-
-/** Shuffle a copy of `items` in place order, using `rng`. */
-export function randShuffle(rng, items) {
-  const out = items.slice();
-  for (let i = out.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(rng() * (i + 1));
-    const tmp = out[i];
-    out[i] = out[j];
-    out[j] = tmp;
-  }
-  return out;
-}

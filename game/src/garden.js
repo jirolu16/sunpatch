@@ -26,10 +26,6 @@ export function plotAt(plots, col, row) {
   return plots[row * GRID.cols + col];
 }
 
-export function plotIndex(col, row) {
-  return row * GRID.cols + col;
-}
-
 /** Plant `cropId` on `plot` when it is empty. Returns 'ok' or a reason. */
 export function plantSeed(plot, cropId) {
   if (!plot) return 'no-plot';
@@ -91,17 +87,6 @@ export function fertilizePlot(plot) {
   if (!plot || !plot.crop || plot.fertilized) return false;
   plot.fertilized = true;
   return true;
-}
-
-/** Count of plots holding a crop at `stage` (0..3). */
-export function countAtStage(plots, stage) {
-  let n = 0;
-  for (const p of plots) {
-    if (!p.crop) continue;
-    const s = p.progress >= 1 ? 3 : Math.min(3, Math.floor(p.progress * 4));
-    if (s === stage) n += 1;
-  }
-  return n;
 }
 
 /** Count of mature crops waiting to be harvested. */

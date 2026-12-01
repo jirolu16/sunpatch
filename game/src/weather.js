@@ -31,9 +31,22 @@ function pickWeather(rng, seasonId) {
 export function makeForecast(seed) {
   const rng = makeRng(seed);
   const forecast = [];
+  let droughtRun = 0;
   for (let day = 1; day <= TOTAL_DAYS; day += 1) {
     const season = seasonForDay(day);
-    const id = pickWeather(rng, season.id);
+    let id = pickWeather(rng, season.id);
+    // Never more than two drought days in a row: a longer dry spell would
+    // stall every bed at once and stop being a choice.
+    if (id === 'drought') {
+      droughtRun += 1;
+      if (droughtRun > 2) {
+        const milder = ['sunny', 'cloudy', 'rain'];
+        id = milder[Math.floor(rng() * milder.length)];
+        droughtRun = 0;
+      }
+    } else {
+      droughtRun = 0;
+    }
     forecast.push({ day, season: season.id, weather: id, ...WEATHERS[id] });
   }
   return forecast;

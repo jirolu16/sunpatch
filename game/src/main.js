@@ -5,7 +5,7 @@ import {
   VIEW, GRID, GARDEN, PLOT, CROPS, START, UPGRADES,
   cropById, seasonForDay, rankForCoins,
 } from './config.js';
-import { createGarden, plantSeed, waterPlot, harvestPlot, shooPest, fertilizePlot, advanceGarden, plotAt, countMature } from './garden.js';
+import { createGarden, plantSeed, waterPlot, harvestPlot, shooPest, fertilizePlot, advanceGarden, plotAt } from './garden.js';
 import { canPlantInSeason, isMature } from './crops.js';
 import { makeForecast, weatherForDay } from './weather.js';
 import { buySeed, buyUpgrade, sellAll, marketRows, basketValue, basketCount } from './market.js';
@@ -13,7 +13,7 @@ import { draw, plotAtPoint, BUTTONS } from './render.js';
 import { createInput, consumeAny, consumeClick, endFrame, heldAny, KEYS } from './input.js';
 import {
   unlockSound, playPlant, playWater, playHarvest, playCoin, playShoo,
-  playDeny, playMorning, startRain, stopRain, toggleMuted, isMuted,
+  playDeny, playSleep, playMorning, startRain, stopRain, toggleMuted, isMuted,
 } from './sound.js';
 import { stageShot } from './shots.js';
 
@@ -170,6 +170,7 @@ function openMarket() {
 }
 
 function sleepDay() {
+  playSleep();
   const weather = weatherForDay(state.forecast, state.day);
   const summary = advanceGarden(state.plots, weather, state.day, state.upgrades.scarecrow);
   state.day += 1;
